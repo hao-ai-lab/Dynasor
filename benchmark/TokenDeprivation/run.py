@@ -5,7 +5,7 @@ from dynasor.core.evaluator import (
     extract_answer,
     strip_string,
     math_equal,
-    extract_first_boxed_answer,
+    extract_probe_answer,
 )
 from clients import vllmClientModel
 
@@ -185,8 +185,9 @@ def execute_question_reuse(
                 # print('Result Corrects: ', finished_result, target, math_equal(finished_result, target))
                 is_corrects.append(math_equal(finished_result, target))
             else:
-                probe_result = extract_first_boxed_answer(
-                    probe_prompts[trial] + probe_responses[trial].choices[0].text,
+                probe_result = extract_probe_answer(
+                    probe,
+                    probe_responses[trial].choices[0].text,
                     "aime24",
                 )
                 # print('Probe Corrects: ', probe_result, target, math_equal(probe_result, target))

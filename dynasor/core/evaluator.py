@@ -458,6 +458,18 @@ def extract_first_boxed_answer(pred_str, data_name):
     return pred
 
 
+def extract_probe_answer(probe, probe_response, data_name):
+    """Answer read out of a probe: ``probe`` (which ends with the opening ``\\boxed{``) plus the
+    model's continuation ``probe_response``.
+
+    Do not pass the prompt or the partial reasoning here: ``extract_first_boxed_answer`` takes the
+    first ``boxed`` in its input, and a prompt that already contains one (the GPQA question text, a
+    chat template that says "put your final answer within \\boxed{}") would be read instead of the
+    model's answer.
+    """
+    return extract_first_boxed_answer(probe + probe_response, data_name)
+
+
 def extract_boxed_answer(pred_str, data_name):
     pred_str = pred_str.replace("\u043a\u0438", "")
 
